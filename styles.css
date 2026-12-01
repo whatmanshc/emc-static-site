@@ -243,6 +243,10 @@ h1 .grad{display:block;margin-top:.06em}
 .svc h3{font-size:1.55rem;letter-spacing:-.02em;margin-bottom:10px}
 .svc p{color:var(--muted);font-size:15px;line-height:1.8;max-width:46ch}
 
+.svc-link{text-decoration:none;color:inherit;display:block}
+.svc-link:focus-outline{outline:none}
+.svc-link:focus-visible .svc{outline:2px solid var(--cyan);outline-offset:2px}
+
 /* ===== Footer ===== */
 .footer{
   max-width:1280px;margin:0 auto;
