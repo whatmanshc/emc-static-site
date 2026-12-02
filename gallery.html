@@ -87,8 +87,8 @@
     </div>
 
     <p class="archive-note reveal">
-      ยังไม่มีอัลบั้มที่เผยแพร่ในเดือนที่เลือก —
-      หากต้องการภาพงานใด ติดต่อฝ่ายโสตทัศนูปกรณ์เพื่อขอลิงก์อัลบั้มได้
+      อัลบั้มภาพเปิดจาก Google Drive ของฝ่ายโสตทัศนูปกรณ์ —
+      เดือนที่ยังไม่มีลิงก์ ระบบจะแจ้งให้ติดต่อฝ่ายเพื่อขออัลบั้ม
     </p>
   </section>
 </main>
@@ -117,7 +117,20 @@
 (function () {
   var MONTHS = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
   /* ใส่ลิงก์อัลบั้มที่นี่ เช่น "2026-12": "https://..." */
-  var ALBUMS = {};
+  var ALBUMS = {
+    "2026-01": "https://drive.google.com/drive/folders/1Lq-2InWKeXjWocs7_zclmgUlZy75FUVs",
+    "2026-02": "https://drive.google.com/drive/folders/1P0YgJd7GSERiOhmZE6swrZyK2ldp7Hc4",
+    "2026-03": "https://drive.google.com/drive/folders/11-fA8VeyZHfdV9gnNonpSH47ZyaSW-yk",
+    "2026-04": "https://drive.google.com/drive/folders/1ABUSs2kyxGIOmdJ0HCTmzjOLsUO1-nOH",
+    "2026-05": "https://drive.google.com/drive/folders/1mFNyCeBy45d0o9xX4-WRIZpah20DNrlr",
+    "2026-06": "https://drive.google.com/drive/folders/12LJwwL9aWGAkMTlM9cz1zqYLFs2GRA0V",
+    "2026-07": "https://drive.google.com/drive/folders/1-rIjSpBMVfmIMUWOxV-MZpIgO5SqZ0gj",
+    "2026-08": "https://drive.google.com/drive/folders/1PgV9klcuUQOCTfOC6t3vFGMOhFwlq9GS",
+    "2026-09": "https://drive.google.com/drive/folders/1NYRS4W8D00OWNyc4VhfFj-foJ6JtaKaz",
+    "2026-10": "https://drive.google.com/drive/folders/1_1Cisb1vjbYBL16yCxQ-23PEs3e6dNte",
+    "2026-11": "https://drive.google.com/drive/folders/1RUz3QAD2Sps9N820jsIdtqt6r_sRoR7s",
+    "2026-12": "https://drive.google.com/drive/folders/1ub-cb0bNQmwj9UyNTsDW6jyR0YgayLOL"
+  };
 
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.year-tab'));
   var panels = Array.prototype.slice.call(document.querySelectorAll('.year-panel'));
@@ -183,7 +196,15 @@
       b.setAttribute('data-month', m);
       b.setAttribute('aria-pressed', 'false');
       b.innerHTML = '<span class="m-no">' + m + '</span><span class="m-name">' + name + '</span><span class="m-arrow" aria-hidden="true">↗</span>';
-      b.addEventListener('click', function () { openAlbum(b); });
+      if (ALBUMS[year + '-' + m]) b.className += ' has-album';
+      b.addEventListener('click', function () {
+        var url = ALBUMS[year + '-' + m];
+        if (url) {
+          window.open(url, '_blank', 'noopener');
+        } else {
+          openAlbum(b);
+        }
+      });
       grid.appendChild(b);
     });
   });

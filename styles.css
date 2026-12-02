@@ -351,3 +351,7 @@ h1 .grad{display:block;margin-top:.06em}
   .year-tab{padding:9px 16px}
   .year-tabs{top:70px}
 }
+
+.month.has-album{border-color:rgba(124,92,255,.32)}
+.month.has-album .m-arrow{color:var(--cyan)}
+.month.has-album:hover{border-color:rgba(34,211,238,.6)}
