@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>คลังภาพ · EMC ฝ่ายโสตทัศนูปกรณ์ โรงเรียนพระหฤทัยคอนแวนต์</title>
+<meta name="description" content="คลังภาพกิจกรรมและงานพิธีของโรงเรียนพระหฤทัยคอนแวนต์ แยกตามปี พ.ศ. และเดือน โดยฝ่ายโสตทัศนูปกรณ์" />
+<meta name="theme-color" content="#06050c" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%237c5cff'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='24' font-weight='bold' fill='white' text-anchor='middle'%3EEMC%3C/text%3E%3C/svg%3E" />
+</head>
+<body class="gallery-page">
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="aurora" aria-hidden="true">
+  <span class="blob b1"></span>
+  <span class="blob b2"></span>
+  <span class="blob b3"></span>
+  <span class="grid-lines"></span>
+</div>
+
+<header class="nav scrolled" id="nav">
+  <a class="brand" href="index.html" aria-label="EMC หน้าแรก">
+    <span class="brand-mark">EMC</span>
+    <span class="brand-text">ฝ่ายโสตทัศนูปกรณ์</span>
+  </a>
+  <nav class="nav-links" id="navLinks" aria-label="เมนูหลัก">
+    <a href="index.html#services">บริการ</a>
+    <a href="gallery.html" aria-current="page">คลังภาพ</a>
+    <a class="nav-cta" href="mailto:emc@prahathai.ac.th">ติดต่อฝ่าย</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="เปิดเมนู" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<main>
+  <section class="gallery-hero">
+    <p class="eyebrow reveal"><span class="dot"></span>แกลเลอรี · โรงเรียนพระหฤทัยคอนแวนต์</p>
+    <h1 class="reveal">คลัง<span class="grad">ภาพกิจกรรม</span></h1>
+    <p class="lead reveal">
+      รวมภาพงานพิธี กิจกรรม และบรรยากาศในโรงเรียน
+      ฝ่ายโสตทัศนูปกรณ์เก็บไว้ให้ค้นย้อนหลังได้ตามปีและเดือน
+    </p>
+  </section>
+
+  <section class="archive" aria-labelledby="archiveTitle">
+    <h2 id="archiveTitle" class="sr-only">เลือกปีและเดือนของคลังภาพ</h2>
+
+    <div class="year-tabs reveal" role="tablist" aria-label="เลือกปีของคลังภาพ">
+      <button class="year-tab" role="tab" id="tab-2025" aria-controls="panel-2025" aria-selected="true" data-year="2025">
+        <span class="year-label">ปี</span>
+        <span class="year-num">2025</span>
+      </button>
+      <button class="year-tab" role="tab" id="tab-2026" aria-controls="panel-2026" aria-selected="false" data-year="2026">
+        <span class="year-label">ปี</span>
+        <span class="year-num">2026</span>
+      </button>
+      <button class="year-tab" role="tab" id="tab-2027" aria-controls="panel-2027" aria-selected="false" data-year="2027">
+        <span class="year-label">ปี</span>
+        <span class="year-num">2027</span>
+      </button>
+    </div>
+
+    <div class="year-panel" id="panel-2025" role="tabpanel" aria-labelledby="tab-2025" data-year="2025">
+      <div class="month-grid" id="months-2025"></div>
+    </div>
+    <div class="year-panel" id="panel-2026" role="tabpanel" aria-labelledby="tab-2026" data-year="2026" hidden>
+      <div class="month-grid" id="months-2026"></div>
+    </div>
+    <div class="year-panel" id="panel-2027" role="tabpanel" aria-labelledby="tab-2027" data-year="2027" hidden>
+      <div class="month-grid" id="months-2027"></div>
+    </div>
+
+    <div class="album-panel" id="albumPanel" aria-live="polite" hidden>
+      <div class="album-head">
+        <div>
+          <span class="kicker">อัลบั้มที่เลือก</span>
+          <h3 id="albumTitle">—</h3>
+        </div>
+        <button class="album-close" id="albumClose" type="button" aria-label="ปิดรายละเอียดอัลบั้ม">×</button>
+      </div>
+      <p id="albumDesc"></p>
+      <a class="btn btn-primary" id="albumLink" href="#" hidden>เปิดอัลบั้มภาพ</a>
+    </div>
+
+    <p class="archive-note reveal">
+      ยังไม่มีอัลบั้มที่เผยแพร่ในเดือนที่เลือก —
+      หากต้องการภาพงานใด ติดต่อฝ่ายโสตทัศนูปกรณ์เพื่อขอลิงก์อัลบั้มได้
+    </p>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-top">
+    <div class="brand">
+      <span class="brand-mark">EMC</span>
+      <div>
+        <strong>ฝ่ายโสตทัศนูปกรณ์</strong>
+        <small>โรงเรียนพระหฤทัยคอนแวนต์</small>
+      </div>
+    </div>
+    <nav aria-label="เมนูส่วนท้าย">
+      <a href="index.html#services">บริการ</a>
+      <a href="gallery.html">คลังภาพ</a>
+      <a href="mailto:emc@prahathai.ac.th">ติดต่อฝ่าย</a>
+    </nav>
+  </div>
+  <p class="disclaimer">Praharuthai Convent School</p>
+  <p class="copy">© <span id="year">2026</span> EMC · โรงเรียนพระหฤทัยคอนแวนต์</p>
+</footer>
+
+<script src="app.js"></script>
+<script>
+(function () {
+  var MONTHS = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+  /* ใส่ลิงก์อัลบั้มที่นี่ เช่น "2026-12": "https://..." */
+  var ALBUMS = {};
+
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.year-tab'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.year-panel'));
+  var albumPanel = document.getElementById('albumPanel');
+  var albumTitle = document.getElementById('albumTitle');
+  var albumDesc = document.getElementById('albumDesc');
+  var albumLink = document.getElementById('albumLink');
+  var albumClose = document.getElementById('albumClose');
+  var activeMonth = null;
+
+  function closeAlbum() {
+    albumPanel.hidden = true;
+    if (activeMonth) { activeMonth.setAttribute('aria-pressed', 'false'); activeMonth = null; }
+  }
+
+  function openAlbum(btn) {
+    var y = btn.getAttribute('data-year');
+    var m = btn.getAttribute('data-month');
+    var key = y + '-' + m;
+    activeMonth = btn;
+    albumPanel.hidden = false;
+    albumTitle.textContent = MONTHS[Number(m) - 1] + ' ' + y;
+    if (ALBUMS[key]) {
+      albumDesc.textContent = 'อัลบั้มภาพประจำเดือนนี้ พร้อมเปิดชมแล้ว';
+      albumLink.href = ALBUMS[key];
+      albumLink.hidden = false;
+    } else {
+      albumDesc.textContent = 'ยังไม่มีอัลบั้มที่เผยแพร่สำหรับเดือนนี้ — ติดต่อฝ่ายโสตทัศนูปกรณ์เพื่อขอลิงก์อัลบั้ม';
+      albumLink.hidden = true;
+      albumLink.removeAttribute('href');
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('.month'), function (b) {
+      if (b !== btn) b.setAttribute('aria-pressed', 'false');
+    });
+    btn.setAttribute('aria-pressed', 'true');
+    albumPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      var year = tab.getAttribute('data-year');
+      tabs.forEach(function (t) { t.setAttribute('aria-selected', String(t === tab)); });
+      panels.forEach(function (p) { p.hidden = p.getAttribute('data-year') !== year; });
+      closeAlbum();
+      if (history.replaceState) history.replaceState(null, '', '#' + year);
+    });
+    tab.addEventListener('keydown', function (e) {
+      var i = tabs.indexOf(tab), next = null;
+      if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+      if (e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+      if (next) { e.preventDefault(); next.focus(); next.click(); }
+    });
+  });
+
+  [2025, 2026, 2027].forEach(function (year) {
+    var grid = document.getElementById('months-' + year);
+    MONTHS.forEach(function (name, i) {
+      var m = String(i + 1).padStart(2, '0');
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'month';
+      b.setAttribute('data-year', year);
+      b.setAttribute('data-month', m);
+      b.setAttribute('aria-pressed', 'false');
+      b.innerHTML = '<span class="m-no">' + m + '</span><span class="m-name">' + name + '</span><span class="m-arrow" aria-hidden="true">↗</span>';
+      b.addEventListener('click', function () { openAlbum(b); });
+      grid.appendChild(b);
+    });
+  });
+
+  albumClose.addEventListener('click', closeAlbum);
+
+  var hash = (location.hash || '').replace('#', '');
+  var initial = tabs.filter(function (t) { return t.getAttribute('data-year') === hash; })[0];
+  if (initial) initial.click();
+})();
+</script>
+</body>
+</html>
