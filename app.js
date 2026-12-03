@@ -70,3 +70,18 @@ if (tc) {
 
 // ===== Year =====
 document.getElementById('year').textContent = new Date().getFullYear();
+
+// ===== ลบพารามิเตอร์ติดตาม (utm_*, fbclid, gclid) ออกจากแถบที่อยู่ =====
+(function () {
+  try {
+    const u = new URL(location.href);
+    let changed = false;
+    Array.from(u.searchParams.keys()).forEach((k) => {
+      if (/^utm_/i.test(k) || k === 'fbclid' || k === 'gclid' || k === 'mc_eid') {
+        u.searchParams.delete(k);
+        changed = true;
+      }
+    });
+    if (changed) history.replaceState(null, '', u.pathname + u.search + u.hash);
+  } catch (e) { /* noop */ }
+})();
