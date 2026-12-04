@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>คู่มือการใช้งาน · ระบบจองห้องประชุมและแจ้งซ่อมบำรุง · EMC</title>
+<meta name="description" content="คู่มือการใช้งานระบบจองห้องประชุมและแจ้งซ่อมบำรุงของโรงเรียนพระหฤทัยคอนแวนต์ สรุปจากคู่มือฉบับเต็ม พร้อมภาพหน้าจอจากระบบจริง — เริ่มต้น จองห้อง แจ้งซ่อม ติดตามสถานะ และคำถามที่พบบ่อย" />
+<meta name="theme-color" content="#070b16" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232f6bff'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='24' font-weight='bold' fill='white' text-anchor='middle'%3EEMC%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="aurora" aria-hidden="true">
+  <span class="blob b1"></span>
+  <span class="blob b2"></span>
+  <span class="blob b3"></span>
+  <span class="grid-lines"></span>
+</div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="index.html" aria-label="EMC หน้าแรก">
+    <span class="brand-mark">EMC</span>
+    <span class="brand-text">ฝ่ายโสตทัศนูปกรณ์</span>
+  </a>
+  <nav class="nav-links" id="navLinks" aria-label="เมนูหลัก">
+    <a href="index.html#services">บริการ</a>
+    <a href="howto.html">วิธีใช้</a>
+    <a href="manual.html" aria-current="page">คู่มือ</a>
+    <a href="gallery.html">คลังภาพ</a>
+    <a class="nav-cta" href="https://mail.google.com/mail/u/2/?view=cm&fs=1&to=praharuthaiconventschool@gmail.com" target="_blank" rel="noopener">ติดต่อฝ่าย</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="เปิดเมนู" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<nav class="g-dots" aria-label="หัวข้อในหน้านี้">
+  <a class="g-dot on" href="#s1"><i></i><span>01 เริ่มต้น</span></a>
+  <a class="g-dot" href="#s2"><i></i><span>02 จองห้อง</span></a>
+  <a class="g-dot" href="#s3"><i></i><span>03 ซ่อมบำรุง</span></a>
+  <a class="g-dot" href="#s4"><i></i><span>04 คำถามที่พบบ่อย</span></a>
+  <a class="g-dot" href="#s5"><i></i><span>05 สรุป</span></a>
+</nav>
+
+<main>
+  <!-- HERO -->
+  <section class="howto-hero">
+    <img class="hero-logo reveal" src="img/manual-cover-logo.jpg" width="66" height="66" alt="ตราโรงเรียนพระหฤทัยคอนแวนต์" />
+    <p class="eyebrow reveal"><span class="dot"></span>MANUAL · คู่มือการใช้งาน เวอร์ชัน 1.0</p>
+    <h1 class="reveal">คู่มือ<span class="grad">ใช้งานระบบ</span></h1>
+    <p class="lead reveal">
+      สรุปสาระสำคัญจากคู่มือฉบับเต็ม สำหรับผู้จองห้องประชุมและผู้แจ้งซ่อม —
+      ใช้บัญชี Google ของโรงเรียนบัญชีเดียว ไม่ต้องสมัครสมาชิกใหม่
+      ทุกภาพในหน้านี้ถ่ายหน้าจอจากระบบจริง
+    </p>
+    <div class="flow-chips reveal" aria-hidden="true">
+      <span><b>01</b> เริ่มต้น</span><i>→</i>
+      <span><b>02</b> จองห้อง</span><i>→</i>
+      <span><b>03</b> แจ้งซ่อม</span><i>→</i>
+      <span><b>04</b> ติดตามสถานะ</span>
+    </div>
+    <div class="hero-actions reveal">
+      <a class="btn btn-primary" href="https://whatmanshc.github.io/meeting-room-booking/home.html" target="_blank" rel="noopener">
+        <span>เปิดระบบจองห้อง / แจ้งซ่อม</span>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a class="btn btn-ghost" href="howto.html">ดูวิธีใช้ทีละขั้น</a>
+    </div>
+  </section>
+
+  <!-- TABLE OF CONTENTS -->
+  <section class="section" id="toc">
+    <div class="section-head reveal">
+      <span class="kicker">สารบัญ · Contents</span>
+      <h2>เนื้อหาใน<span class="grad">หน้านี้</span></h2>
+    </div>
+    <div class="toc reveal">
+      <a href="#s1"><span class="t-no">01</span><b>เริ่มต้นใช้งาน</b><small>เข้าสู่ระบบ และทำความรู้จักหน้าแรก</small></a>
+      <a href="#s2"><span class="t-no">02</span><b>ระบบจองห้องประชุม</b><small>ดูปฏิทิน · กรอกฟอร์ม · รายการจอง</small></a>
+      <a href="#s3"><span class="t-no">03</span><b>ระบบแจ้งซ่อมบำรุง</b><small>กรอกฟอร์มซ่อม · ติดตามสถานะ</small></a>
+      <a href="#s4"><span class="t-no">04</span><b>คำถามที่พบบ่อย</b><small>5 ปัญหาที่เจอบ่อยและวิธีแก้</small></a>
+      <a href="#s5"><span class="t-no">05</span><b>สรุปขั้นตอน</b><small>เช็กลิสต์ · QR · ช่องทางติดต่อ</small></a>
+    </div>
+  </section>
+
+  <!-- 01 เริ่มต้นใช้งาน -->
+  <section class="section" id="s1">
+    <div class="section-head reveal">
+      <span class="kicker">Section 01 · เริ่มต้น</span>
+      <h2>เริ่มต้น<span class="grad">ใช้งาน</span></h2>
+      <p>ระบบรวม 2 บริการไว้ในที่เดียว ใช้บัญชี Google ของโรงเรียนบัญชีเดียว ไม่ต้องสมัครสมาชิกใหม่</p>
+    </div>
+
+    <div class="mm">
+      <div class="mm-copy reveal">
+        <span class="g-kick">STEP 1 · เข้าสู่ระบบ</span>
+        <h3>เข้าใช้งานครั้งแรก</h3>
+        <p>ลิงก์เข้าใช้งานคือ https://whatmanshc.github.io/meeting-room-booking/home.html — แนะนำให้บุ๊กมาร์กไว้ หรือเพิ่มไปที่หน้าจอโฮมของโทรศัพท์</p>
+        <ol class="n-steps">
+          <li>เปิดลิงก์ด้วยเบราว์เซอร์ <b>Chrome, Edge หรือ Safari</b></li>
+          <li>กด <b>เข้าสู่ระบบ</b> แล้วเลือกบัญชี Google ที่ลงท้ายด้วย <b>@shc.ac.th</b></li>
+          <li>ครั้งแรกอาจมีหน้าต่างให้เลือกบัญชี — ให้เลือก<b>บัญชีโรงเรียนเพียงบัญชีเดียว</b></li>
+          <li>เมื่อเข้าสู่ระบบแล้ว จะพบ<b>หน้าแรกที่มี 2 การ์ด</b>ให้เลือก</li>
+        </ol>
+        <p class="g-tip"><b>ใช้ได้เฉพาะบัญชีโรงเรียน:</b> ระบบอนุญาตเฉพาะอีเมล @shc.ac.th ที่ยืนยันอีเมลแล้วเท่านั้น หากเลือกบัญชีส่วนตัวจะเข้าใช้งานไม่ได้</p>
+      </div>
+      <div class="mm-visual reveal">
+        <figure class="shot-card">
+          <div class="shot-frame">
+            <img src="img/manual-login.jpg" width="620" height="510" loading="lazy" decoding="async"
+              alt="หน้าเข้าสู่ระบบ โลโก้โรงเรียน ข้อความระบุว่าใช้ได้เฉพาะอีเมล @shc.ac.th และปุ่มลงชื่อเข้าใช้ด้วย Google">
+          </div>
+          <figcaption class="g-cap">ภาพหน้าจอจริง — หน้าเข้าสู่ระบบ เลือกบัญชี Google ของโรงเรียน</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="mm flip">
+      <div class="mm-copy reveal">
+        <span class="g-kick">STEP 2 · หน้าแรก</span>
+        <h3>เลือกบริการจาก 2 การ์ด</h3>
+        <p>หน้าแรกเป็นศูนย์รวมของทั้งสองระบบ หลังเข้าสู่ระบบแล้วให้เลือกการ์ดที่ต้องการใช้งาน</p>
+        <ol class="n-steps">
+          <li><b>📅 งานจองห้องประชุม</b> — จองห้อง ดูปฏิทิน และดูรายการจองของคุณ</li>
+          <li><b>🛠 งานซ่อมบำรุง</b> — แจ้งซ่อมบำรุง และติดตามสถานะรายการที่แจ้งไว้</li>
+          <li>ปุ่ม <b>ออกจากระบบ</b> อยู่มุมขวาบน — ควรกดทุกครั้งเมื่อใช้เครื่องคอมพิวเตอร์ร่วมกับผู้อื่น</li>
+          <li>ปุ่ม <b>← กลับ</b> อยู่ในแต่ละระบบ ใช้กลับมาที่หน้าแรกโดยไม่ต้องล็อกอินใหม่</li>
+        </ol>
+        <p class="g-tip"><b>หมายเหตุ:</b> ปุ่ม “จัดการ” ในภาพแสดงเฉพาะผู้ดูแลระบบ — ผู้ใช้ทั่วไปจะไม่เห็นปุ่มนี้ · เปิดใช้ได้ทั้งคอมพิวเตอร์และโทรศัพท์ ถ้าใช้บ่อยแนะนำให้เพิ่มหน้าจอโฮม</p>
+      </div>
+      <div class="mm-visual reveal">
+        <figure class="shot-card">
+          <div class="shot-frame">
+            <img src="img/manual-home.jpg" width="1060" height="600" loading="lazy" decoding="async"
+              alt="หน้าแรกของระบบ แสดง 2 การ์ด งานจองห้องประชุม และ งานซ่อมบำรุง พร้อมชื่อผู้ใช้และปุ่มออกจากระบบ">
+          </div>
+          <figcaption class="g-cap">ภาพหน้าจอจริง — หน้าแรก เลือก “งานจองห้องประชุม” หรือ “งานซ่อมบำรุง”</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 ระบบจองห้องประชุม -->
+  <section class="section" id="s2">
+    <div class="section-head reveal">
+      <span class="kicker">Section 02 · ระบบจองห้องประชุม</span>
+      <h2>จองห้อง<span class="grad">ประชุม</span></h2>
+      <p>ดูห้องว่าง กรอกแบบฟอร์มจอง และจัดการรายการจองของคุณ</p>
+    </div>
+
+    <!-- 2.1 -->
+    <div class="sub reveal"><span class="s-no">2.1</span><h3>ดูปฏิทินและห้องว่างก่อนจอง</h3></div>
+    <div class="mm">
+      <div class="mm-copy reveal">
+        <ol class="n-steps">
+          <li>ที่หน้าแรก เลือก <b>งานจองห้องประชุม</b></li>
+          <li>ปฏิทินจะแสดงเดือนปัจจุบัน — วันที่มี<b>จุดสีเหลือง</b> คือวันที่มีผู้จองแล้ว</li>
+          <li>เลือกวันที่ต้องการ วันที่เลือกจะเปลี่ยนเป็น<b>สีฟ้า</b></li>
+          <li>ดูแถบ “ห้องว่าง — วันที่” ใต้ปฏิทิน — ห้องที่ว่างขึ้นว่า <b>ว่าง</b> ส่วนห้องที่มีคนจองจะแสดงจำนวนรายการและช่วงเวลา</li>
+          <li>ใช้ปุ่ม <b>◀ ▶</b> เพื่อดูเดือนก่อนหน้าหรือเดือนถัดไป</li>
+        </ol>
+        <p class="g-tip"><b>จองห้องที่ว่างก่อน:</b> ถ้าห้องที่ต้องการไม่ว่างในเวลานั้น ให้เลื่อนดูห้องอื่น หรือเปลี่ยนเวลาเริ่ม–สิ้นสุดก่อนกรอกแบบฟอร์ม</p>
+      </div>
+      <div class="mm-visual reveal">
+        <div class="shots">
+          <figure class="shot-card">
+            <div class="shot-frame">
+              <img src="img/manual-cal-head.jpg" width="1040" height="365" loading="lazy" decoding="async"
+                alt="หัวหน้าระบบจองห้องประชุม แสดงชื่อผู้ใช้ ปุ่มกลับ จัดการ ออกจากระบบ และแถบข้อความบันทึกข้อมูลแล้ว">
+            </div>
+            <figcaption class="g-cap"><b class="n">1</b>หัวระบบ — ชื่อผู้ใช้ และปุ่ม กลับ / ออกจากระบบ</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <div class="shot-frame">
+              <img src="img/manual-cal-grid.jpg" width="1040" height="852" loading="lazy" decoding="async"
+                alt="ปฏิทินการจองเดือนธันวาคม 2569 มีจุดสีเหลืองใต้วันที่ 3 และ 4 วันที่ 4 ถูกเลือกเป็นสีฟ้า พร้อมปุ่มเลื่อนเดือน">
+            </div>
+            <figcaption class="g-cap"><b class="n">2</b>ปฏิทิน — จุดเหลือง = มีผู้จองแล้ว · วันที่เลือกเป็นสีฟ้า</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <div class="shot-frame">
+              <img src="img/manual-cal-rooms.jpg" width="1040" height="343" loading="lazy" decoding="async"
+                alt="แถบห้องว่างวันที่ 2026-12-04 ห้องประชุม 1 ถึง 3 และ SacredHeartAuditorium แสดงว่าง ห้องประชุมซ้อมจองแล้ว 1 รายการ">
+            </div>
+            <figcaption class="g-cap"><b class="n">3</b>ห้องว่างของวันที่เลือก — ว่าง หรือ จองแล้วพร้อมช่วงเวลา</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2.2 -->
+    <div class="sub reveal"><span class="s-no">2.2</span><h3>กรอกแบบฟอร์มจองห้องประชุม</h3></div>
+    <div class="mm flip">
+      <div class="mm-copy reveal">
+        <ol class="n-steps">
+          <li>ตรวจสอบ<b>ชื่อ เบอร์โทร และช่วงเวลา</b>ให้ถูกต้อง</li>
+          <li>กดปุ่ม <b>จองห้องประชุม</b> แล้วรอข้อความยืนยัน</li>
+          <li>ถ้าสำเร็จจะขึ้น “<b>✅ จองสำเร็จ</b>” และรายการจะไปแสดงใต้ “รายการจองของคุณ”</li>
+        </ol>
+        <p class="g-tip"><b>ถ้าช่วงเวลาทับซ้อนกับผู้จองรายอื่น</b> ระบบจะแจ้ง “ช่วงเวลานี้มีผู้จองแล้ว กรุณาเลือกเวลาอื่น” — ให้กลับไปเปลี่ยนเวลา หรือเลือกห้องอื่น แล้วกดจองอีกครั้ง</p>
+      </div>
+      <div class="mm-visual reveal">
+        <figure class="shot-card">
+          <div class="shot-frame">
+            <img src="img/manual-booking-form.jpg" width="1020" height="670" loading="lazy" decoding="async"
+              alt="แบบฟอร์มจองห้องประชุม ตัวอย่างกรอกชื่อผู้จอง อีเมล เบอร์โทร ห้องประชุม วันที่ เวลา จำนวนผู้เข้าประชุม กลุ่มเป้าหมาย อุปกรณ์ วัตถุประสงค์ และปุ่มจองห้องประชุม">
+          </div>
+          <figcaption class="g-cap">ภาพหน้าจอจริง — แบบฟอร์มจองห้องประชุม (ตัวอย่างการกรอกข้อมูล)</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <span class="kicker" style="display:block;margin-top:34px">รายละเอียดในแบบฟอร์มจอง</span>
+      <div class="spec">
+        <div class="spec-row"><b>ชื่อผู้จอง / อีเมล</b><span>ระบบดึงจากบัญชี Google ให้อัตโนมัติ แก้ไขได้หากจำเป็น</span></div>
+        <div class="spec-row"><b>เบอร์โทรศัพท์</b><span>เบอร์ที่ติดต่อได้ในวันประชุม</span></div>
+        <div class="spec-row"><b>ห้องประชุม</b><span>เลือกห้องที่ต้องการ ตั้งแต่หอประชุม 1–3, SacredHeartAuditorium หรือหอประชุมอื่น ๆ</span></div>
+        <div class="spec-row"><b>วันที่</b><span>วันที่ใช้ห้อง (รูปแบบวันที่ขึ้นกับภาษาของเบราว์เซอร์)</span></div>
+        <div class="spec-row"><b>เวลาเริ่ม – เวลาสิ้นสุด</b><span>เลือกชั่วโมงและนาทีให้ครบทั้งสองช่อง</span></div>
+        <div class="spec-row"><b>จำนวนผู้เข้าประชุม</b><span>จำนวนโดยประมาณ ใช้ประกอบการจัดห้อง</span></div>
+        <div class="spec-row"><b>กลุ่มเป้าหมาย</b><span>เช่น ครูทั้งโรงเรียน, นักเรียนชั้น ม.4</span></div>
+        <div class="spec-row"><b>รายการอุปกรณ์ที่ขอใช้</b><span>เช่น ไมโครโฟน 2 ตัว, โปรเจกเตอร์ (ถ้าไม่มีให้ใส่ “-”)</span></div>
+        <div class="spec-row"><b>วัตถุประสงค์</b><span>ชื่อการประชุมหรือกิจกรรม เพื่อให้ผู้ดูแลเห็นภาพ</span></div>
+      </div>
+    </div>
+
+    <!-- 2.3 -->
+    <div class="sub reveal"><span class="s-no">2.3</span><h3>ตรวจสอบและลบรายการจอง</h3></div>
+    <div class="mm">
+      <div class="mm-copy reveal">
+        <ol class="n-steps">
+          <li>รายการจองของคุณจะแสดงเฉพาะรายการที่<b>ยังไม่สิ้นสุด</b> — เมื่อเลยเวลาสิ้นสุดแล้ว รายการจะถูกซ่อนจากหน้านี้โดยอัตโนมัติ (ข้อมูลยังอยู่ในระบบสำหรับผู้ดูแล)</li>
+          <li>ต้องการยกเลิก ให้กด <b>🗑 ลบ</b> แล้ว่ายืนยันในหน้าต่างที่ขึ้นมา</li>
+          <li><b>หมายเหตุ:</b> หน้าผู้ใช้ยังไม่มีปุ่มแก้ไขรายการจอง — ถ้าต้องการเปลี่ยนเวลา ให้ลบรายการเดิมแล้วจองใหม่</li>
+        </ol>
+        <p class="g-tip"><b>ก่อนถึงวันประชุม:</b> ตรวจสอบชื่อห้องและเวลาอีกครั้ง ถ้าต้องการอุปกรณ์เพิ่ม ให้แจ้งฝ่ายโสตทัศนูปกรณ์ล่วงหน้า และควรเข้าห้องก่อนเวลาเริ่มอย่างน้อย 10 นาที</p>
+      </div>
+      <div class="mm-visual reveal">
+        <figure class="shot-card">
+          <div class="shot-frame">
+            <img src="img/manual-booking-list.jpg" width="1020" height="360" loading="lazy" decoding="async"
+              alt="รายการจองของคุณ แสดงรายการทดสอบพร้อมปุ่มรีเฟรชและปุ่มลบ">
+          </div>
+          <figcaption class="g-cap">ภาพหน้าจอจริง — รายการจองของคุณ พร้อมปุ่มลบ (ตัวอย่างข้อมูลทดลองในระบบ)</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 ระบบแจ้งซ่อมบำรุง -->
+  <section class="section" id="s3">
+    <div class="section-head reveal">
+      <span class="kicker">Section 03 · ระบบแจ้งซ่อมบำรุง</span>
+      <h2>แจ้งซ่อม<span class="grad">บำรุง</span></h2>
+      <p>แจ้งปัญหาอุปกรณ์และติดตามสถานะงานซ่อม</p>
+    </div>
+
+    <!-- 3.1 -->
+    <div class="sub reveal"><span class="s-no">3.1</span><h3>กรอกแบบฟอร์มแจ้งซ่อม</h3></div>
+    <div class="mm">
+      <div class="mm-copy reveal">
+        <ol class="n-steps">
+          <li>ที่หน้าแรก เลือก <b>งานซ่อมบำรุง</b></li>
+          <li>ตรวจ<b>ชื่อและอีเมล</b>ที่ระบบดึงจากบัญชี Google</li>
+          <li>กรอก <b>เบอร์โทรศัพท์</b> และ <b>สถานที่/ห้อง</b> ให้ระบุอาคาร ชั้น และห้อง เช่น “อาคารเรียน 2 ห้อง 201”</li>
+          <li>เลือก <b>งาน (ประเภทงาน)</b> 1 ใน 3 กลุ่ม: งานระบบเครือข่าย / งานติดตั้งอุปกรณ์ / งานซ่อมบำรุง</li>
+          <li>เลือก <b>ประเภท (รายละเอียด)</b> ให้ตรงกับงาน เช่น คอมพิวเตอร์ ทีวี อุปกรณ์ต่อพ่วง เครื่องเสียง software หรือ cctv กล้องวงจรปิด</li>
+          <li>อธิบาย <b>รายละเอียดเพิ่มเติม</b> ให้ชัดเจน เช่น “โปรเจกเตอร์เปิดไม่ติด มีไฟกะพริบที่ตัวเครื่อง”</li>
+          <li>กดปุ่ม <b>แจ้งซ่อมบำรุง</b> รอข้อความ “<b>✅ แจ้งซ่อมสำเร็จ</b>”</li>
+        </ol>
+        <p class="g-tip"><b>เขียนให้ละเอียด งานจะเร็วขึ้น:</b> ระบุสถานที่ให้ชัด (อาคาร/ชั้น/ห้อง) และเล่าอาการที่พบ เช่น เปิดไม่ติด มีเสียงผิดปกติ จอภาพกระพริบ หรือใช้งานได้บ้างไม่ได้บ้าง</p>
+      </div>
+      <div class="mm-visual reveal">
+        <figure class="shot-card">
+          <div class="shot-frame">
+            <img src="img/manual-repair-form.jpg" width="1040" height="482" loading="lazy" decoding="async"
+              alt="แบบฟอร์มแจ้งซ่อมบำรุง ตัวอย่างกรอกเบอร์โทรศัพท์ สถานที่ห้อง งานประเภทงาน คอมพิวเตอร์ รายละเอียดเพิ่มเติม และปุ่มแจ้งซ่อมบำรุง">
+          </div>
+          <figcaption class="g-cap">ภาพหน้าจอจริง — แบบฟอร์มแจ้งซ่อมบำรุง (ตัวอย่างการกรอกข้อมูล)</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- 3.2 -->
+    <div class="sub reveal"><span class="s-no">3.2</span><h3>ติดตามสถานะงานซ่อม</h3></div>
+    <div class="mm-copy reveal" style="max-width:760px">
+      <p>เลื่อนลงมาที่ “รายการซ่อมบำรุงของคุณ” จะเห็นรายการที่แจ้งไว้ทั้งหมด พร้อมสถานะล่าสุด กด <b>🔄 รีเฟรช</b> เพื่อตรวจสอบข้อมูลใหม่</p>
+    </div>
+    <div class="status reveal">
+      <div class="st st-1"><i></i><div><b>รับแจ้งข้อมูล</b><span>ระบบบันทึกคำขอแล้ว อยู่ระหว่างรอเจ้าหน้าที่รับงาน</span></div></div>
+      <div class="st st-2"><i></i><div><b>กำลังซ่อม</b><span>เจ้าหน้าที่กำลังตรวจสอบหรือดำเนินการซ่อม</span></div></div>
+      <div class="st st-3"><i></i><div><b>รอเคลม</b><span>อยู่ระหว่างรออะไหล่ หรือส่งเคลมกับผู้ให้บริการ</span></div></div>
+      <div class="st st-4"><i></i><div><b>เรียบร้อย</b><span>ดำเนินการซ่อมเสร็จเรียบร้อยแล้ว</span></div></div>
+      <div class="st st-5"><i></i><div><b>ไม่เรียบร้อย</b><span>ไม่สามารถดำเนินการได้ หรือปิดงานโดยไม่ได้ซ่อม ควรติดต่อเจ้าหน้าที่</span></div></div>
+    </div>
+    <p class="g-tip reveal" style="max-width:760px;margin-top:18px"><b>ยกเลิกรายการ:</b> ต้องการยกเลิกรายการที่แจ้งไว้ ให้กด 🗑 ลบ ใต้รายการนั้นแล้วยืนยัน (ลบได้เฉพาะรายการของตนเอง)</p>
+  </section>
+
+  <!-- 04 คำถามที่พบบ่อย -->
+  <section class="section" id="s4">
+    <div class="section-head reveal">
+      <span class="kicker">Section 04 · คำถามที่พบบ่อย</span>
+      <h2>คำถาม<span class="grad">ที่พบบ่อย</span></h2>
+      <p>ปัญหาที่เจอบ่อยและวิธีแก้เบื้องต้น</p>
+    </div>
+    <div class="faq reveal">
+      <article class="qa">
+        <b>ขึ้นว่า “บัญชีนี้ไม่มีสิทธิ์ใช้งาน”</b>
+        <p>ตรวจว่าเลือกบัญชี @shc.ac.th ที่ยืนยันอีเมลแล้ว หากเปิดหน้าระบบค้างไว้นาน ให้กด ออกจากระบบ แล้วเข้าสู่ระบบใหม่</p>
+      </article>
+      <article class="qa">
+        <b>ข้อมูลไม่ขึ้น หรือหน้าเว็บยังเป็นรูปแบบเก่า</b>
+        <p>กด Ctrl + F5 (Windows) หรือปิดแท็บแล้วเปิดลิงก์ใหม่ หากใช้โทรศัพท์ให้ปิดแท็บแล้วเปิดใหม่</p>
+      </article>
+      <article class="qa">
+        <b>กดจองแล้วขึ้น “ช่วงเวลานี้มีผู้จองแล้ว”</b>
+        <p>มีผู้จองห้องเดียวกันในช่วงเวลาทับซ้อน ให้เปลี่ยนเวลา หรือเลือกห้องอื่น แล้วกดจองใหม่</p>
+      </article>
+      <article class="qa">
+        <b>ต้องการแก้ไขรายการที่แจ้งไปแล้ว</b>
+        <p>หน้าผู้ใช้ยังไม่มีปุ่มแก้ไข — สำหรับการจองให้ลบแล้วจองใหม่ ส่วนงานซ่อมหากข้อมูลเปลี่ยน ให้แจ้งเพิ่มเติมกับเจ้าหน้าที่ผู้ดูแล</p>
+      </article>
+      <article class="qa">
+        <b>ข้อมูลของฉันมีใครเห็นบ้าง</b>
+        <p>ผู้ใช้ทั่วไปจะเห็นเฉพาะรายการของตนเอง ส่วนผู้ดูแลระบบจะเห็นรายการทั้งหมดเพื่อบริหารจัดการ</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 05 สรุปขั้นตอน -->
+  <section class="section" id="s5">
+    <div class="section-head reveal">
+      <span class="kicker">Section 05 · สรุปขั้นตอน</span>
+      <h2>สรุป<span class="grad">แบบเร็ว</span></h2>
+      <p>ใช้เป็นสรุปขั้นตอนแบบเร็วสำหรับผู้แจ้ง</p>
+    </div>
+
+    <div class="sum reveal">
+      <div class="sum-card">
+        <h3>📅 จองห้องประชุม</h3>
+        <ol>
+          <li>เปิดหน้าแรกของระบบ</li>
+          <li>เลือก “งานจองห้องประชุม”</li>
+          <li>เลือกวันและดูห้องว่าง</li>
+          <li>กรอกฟอร์มและกด “จองห้องประชุม”</li>
+          <li>รอข้อความ “✅ จองสำเร็จ”</li>
+        </ol>
+      </div>
+      <div class="sum-card">
+        <h3>🛠 แจ้งซ่อมบำรุง</h3>
+        <ol>
+          <li>เปิดหน้าแรกของระบบ</li>
+          <li>เลือก “งานซ่อมบำรุง”</li>
+          <li>กรอกสถานที่และเลือกประเภทงาน</li>
+          <li>อธิบายอาการให้ชัดเจน</li>
+          <li>กด “แจ้งซ่อมบำรุง”</li>
+        </ol>
+      </div>
+      <div class="sum-card">
+        <h3>🔎 ติดตามสถานะ</h3>
+        <ol>
+          <li>เปิดระบบเดิมอีกครั้ง</li>
+          <li>เลื่อนลงไปที่ “รายการ…ของคุณ”</li>
+          <li>กด “🔄 รีเฟรช”</li>
+          <li>ดูสถานะล่าสุดของรายการ</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="prep reveal">
+      <div><b>🗓 เตรียมก่อนจองห้อง</b><span>วันที่ เวลา จำนวนคน และอุปกรณ์ที่ต้องการ</span></div>
+      <div><b>🔧 เตรียมก่อนแจ้งซ่อม</b><span>อาคาร/ชั้น/ห้อง อาการของอุปกรณ์ และเบอร์ติดต่อกลับ</span></div>
+    </div>
+
+    <div class="qr-row reveal">
+      <img src="img/manual-qr.jpg" width="148" height="148" loading="lazy" decoding="async" alt="QR code เปิดหน้าแรกของระบบจองห้องประชุมและแจ้งซ่อมบำรุง" />
+      <div class="qr-copy">
+        <h3>สแกนเพื่อเปิดหน้าแรก</h3>
+        <p>ใช้กล้องโทรศัพท์สแกน แล้วเข้าสู่ระบบด้วยบัญชี Google @shc.ac.th</p>
+        <a class="qr-url" href="https://whatmanshc.github.io/meeting-room-booking/home.html" target="_blank" rel="noopener">https://whatmanshc.github.io/meeting-room-booking/home.html</a>
+      </div>
+    </div>
+
+    <p class="ver-note reveal">คู่มือเวอร์ชัน 1.0 · ธันวาคม 2569 · ภาพหน้าจอถ่ายจากระบบจริง</p>
+  </section>
+
+  <!-- HELP -->
+  <section class="section" id="help">
+    <div class="contact-note reveal">
+      <div>
+        <span class="kicker">ต้องการความช่วยเหลือ</span>
+        <h3>ติดต่อฝ่ายโสตทัศนูปกรณ์</h3>
+        <p>
+          หากพบปัญหาการเข้าใช้งาน ข้อมูลไม่แสดง หรือต้องการแก้ไขรายการที่ส่งไปแล้ว
+          ติดต่อฝ่ายโสตทัศนูปกรณ์ (EMC) หรือผู้ดูแลระบบของโรงเรียนได้เลย
+        </p>
+      </div>
+      <a class="btn btn-primary" href="https://mail.google.com/mail/u/2/?view=cm&fs=1&to=praharuthaiconventschool@gmail.com" target="_blank" rel="noopener">
+        <span>ส่งอีเมลถึงฝ่ายโสตฯ</span>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-top">
+    <div class="brand">
+      <span class="brand-mark">EMC</span>
+      <div>
+        <strong>ฝ่ายโสตทัศนูปกรณ์</strong>
+        <small>โรงเรียนพระหฤทัยคอนแวนต์</small>
+      </div>
+    </div>
+    <nav aria-label="เมนูส่วนท้าย">
+      <a href="index.html#services">บริการ</a>
+      <a href="howto.html">วิธีใช้</a>
+      <a href="manual.html" aria-current="page">คู่มือ</a>
+      <a href="gallery.html">คลังภาพ</a>
+      <a href="https://mail.google.com/mail/u/2/?view=cm&fs=1&to=praharuthaiconventschool@gmail.com" target="_blank" rel="noopener">ติดต่อฝ่าย</a>
+    </nav>
+  </div>
+  <p class="disclaimer">Praharuthai Convent School</p>
+  <p class="copy">© <span id="year">2026</span> EMC · โรงเรียนพระหฤทัยคอนแวนต์</p>
+</footer>
+
+<script src="app.js"></script>
+<script>
+(function () {
+  var secs = Array.prototype.slice.call(document.querySelectorAll('main section[id^="s"]'));
+  var dots = Array.prototype.slice.call(document.querySelectorAll('.g-dot'));
+  function upd() {
+    var idx = 0;
+    secs.forEach(function (s, i) {
+      if (s.getBoundingClientRect().top <= window.innerHeight * 0.45) idx = i;
+    });
+    dots.forEach(function (d, i) { d.classList.toggle('on', i === idx); });
+  }
+  window.addEventListener('scroll', upd, { passive: true });
+  window.addEventListener('resize', upd);
+  upd();
+})();
+</script>
+</body>
+</html>
