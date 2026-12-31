@@ -654,3 +654,6 @@ h1 .grad,.gallery-hero h1 .grad,.howto-hero h1 .grad{display:block;margin-top:ca
   .spec-row{grid-template-columns:1fr;gap:3px}
   .prep{grid-template-columns:1fr}
 }
+@media(max-width:560px){
+  .hero-actions .btn-primary{width:100%;padding-left:18px;padding-right:18px}
+}
